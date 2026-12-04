@@ -2,7 +2,9 @@
   "name": "True TCG",
   "short_name": "True TCG",
   "start_url": "/",
-  "display": "browser",
+  "display": "standalone",
+  "scope": "/",
+  "id": "/",
   "background_color": "#000000",
   "theme_color": "#111316",
   "icons": [
