@@ -1,4 +1,4 @@
-// True TCG · shows push notifications and opens the right page when tapped
+// True TCG · v2 · shows push notifications and opens the right page when tapped
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('push', (e) => {
@@ -9,9 +9,9 @@ self.addEventListener('push', (e) => {
     body: d.body || '',
     icon: '/icon-192.png',
     badge: '/icon-192.png',
-    tag: d.tag || undefined,
-    renotify: !!d.tag,
-    vibrate: [80, 40, 80],
+    // No tag: on iPhone a notification that replaces an older one with the same
+    // tag arrives silently, so every alert is shown as a new one with sound.
+    silent: false,
     data: { url },
   }));
 });
