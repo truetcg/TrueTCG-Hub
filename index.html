@@ -68,7 +68,7 @@ async function loadAll(){
   q('channels','select=*&order=sort.asc'),
   q('posts','select=*&order=created_at.desc&limit=100'),
   q('follows','select=followee&follower='+eq(uid)),
-  q('cards','select=*&order=created_at.desc'),
+  q('cards','select=*&owner='+eq(uid)+'&order=created_at.desc'),
   q('releases','select=*&order=created_at.desc&limit=100'),
   q('release_early_info','select=*'),
   q('release_watch','select=release_id&user_id='+eq(uid)),
