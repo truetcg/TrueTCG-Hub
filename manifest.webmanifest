@@ -1,6 +1,6 @@
 {
-  "name": "True TCG",
-  "short_name": "True TCG",
+  "name": "True TCG Community Hub",
+  "short_name": "TTCH",
   "start_url": "/",
   "display": "standalone",
   "scope": "/",
