@@ -1655,7 +1655,7 @@ return api
 /* ---------- celebrations ---------- */
 let celebQ=[],celebOn=false;
 function celebrate(it){if(window.__TTCG_TEST_NO_CELEB)return;celebQ.push(it);if(!celebOn&&document.querySelector('#modal[hidden]'))nextCeleb()}
-function afterClose(){if(celebOn){celebOn=false;setTimeout(nextCeleb,350)}}
+function afterClose(){if(celebOn)celebOn=false;if(celebQ.length)setTimeout(nextCeleb,350)}
 function nextCeleb(){if(celebOn||!document.querySelector('#modal[hidden]'))return;const it=celebQ.shift();if(!it)return;celebOn=true;
  if(it.t==='seasonclaim'){if(!(state.seasonPrizes||[]).some(x=>x.month===it.month)){celebOn=false;return nextCeleb()}seasonClaimModal(it.month);sfx('badge');confetti();return}
  if(it.t==='powclaim'){if(!state.powPrize){celebOn=false;return nextCeleb()}powClaimModal();sfx('badge');confetti();return}
