@@ -3,7 +3,9 @@
 .cctile{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;cursor:pointer;text-align:center;min-width:0}
 .cctile .ccimg{width:100%;aspect-ratio:630/880;border-radius:6%;display:block;background:#15161b;box-shadow:0 6px 16px rgba(0,0,0,.45);transition:transform .15s}
 .cctile:active .ccimg{transform:scale(.97)}.cctile b{font-size:12px;line-height:1.2;color:var(--text)}.cctile.on .ccimg{outline:3px solid var(--gold);outline-offset:2px}
-.cctile.locked .ccimg{filter:grayscale(.9) brightness(.42)}.cclock{position:absolute;top:32%;left:50%;transform:translate(-50%,-50%);font-size:22px;pointer-events:none}
+.cctile.locked .ccimg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}.cclock{position:absolute;top:31%;left:50%;transform:translate(-50%,-50%);font-size:30px;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}.cclock.big{top:43%;font-size:64px}.cctile.locked .ccimg{background:transparent;box-shadow:none;border-radius:0}.ccbig.locked .ccface:not(.ccback){box-shadow:none;border-radius:0;overflow:visible}
+.ccbig.locked:not(.flip) .ccback{visibility:hidden}
+.ccbig.locked .ccface:not(.ccback)::after{display:none}
 .ccnum{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#141109;font:800 13px/24px system-ui,sans-serif}
 .ccrar{font-size:11px;font-weight:700;color:#c9ccd2}.ccrar.r1,.ccrar.r5,.ccrar.r7{background:linear-gradient(90deg,#ff5f6d,#ffc371,#6bffb8,#5fd3ff,#ff7ad9);-webkit-background-clip:text;background-clip:text;color:transparent}.ccrar.r2{color:#9fd3ff}.ccrar.r3,.ccrar.r4{color:#e8c37a}.ccrar.r6{color:#ffd060}
 .ccbig{position:relative;width:min(70vw,300px);aspect-ratio:630/880;margin:4px auto 0;perspective:1100px;cursor:pointer}
@@ -11,7 +13,7 @@
 .ccface .ccimg{width:100%;height:100%;display:block}.ccback{transform:rotateY(180deg)}.ccbig.flip .ccface:not(.ccback){transform:rotateY(-180deg)}.ccbig.flip .ccback{transform:rotateY(0)}
 .ccface:not(.ccback)::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.32) 50%,transparent 62%);background-size:260% 100%;animation:ccsweep 3.6s ease-in-out infinite;mix-blend-mode:screen;pointer-events:none}
 @keyframes ccsweep{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
-.ccbig.locked .ccface:not(.ccback) .ccimg{filter:grayscale(.85) brightness(.5)}
+.ccbig.locked .ccface:not(.ccback) .ccimg{filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));background:transparent;box-shadow:none;border-radius:0}
 .celebcard{width:min(58vw,230px);margin:10px auto 6px;cursor:pointer}.celebcard .ccimg{width:100%;aspect-ratio:630/880;border-radius:6%;display:block;box-shadow:0 0 40px rgba(215,181,116,.35);animation:ccpop .7s cubic-bezier(.2,1.4,.4,1)}
 @keyframes ccpop{0%{transform:scale(.4) rotateY(180deg);opacity:0}100%{transform:none;opacity:1}}
 .cabslot{margin-top:2px}.cabin{position:relative;border-radius:14px;overflow:hidden;background:#0b0b0d;min-height:120px}.cab3d{display:block;width:100%;height:auto;touch-action:pan-y}
@@ -1532,7 +1534,7 @@ const PACKS={common:{l:'#f4f6f9',m:'#b4bac4',d:'#646a74',ink:'#1d2128'},commonho
 const rnd0=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const F='Inter, "Helvetica Neue", Arial, sans-serif',ls=(x,v)=>{try{x.letterSpacing=v}catch(e){}};
 function shape(x){const T=30,st=(PW-12)/T,N=SEAL+20;x.beginPath();x.moveTo(6,11);for(let i=1;i<=T;i++)x.lineTo(6+i*st,i%2?1:11);x.lineTo(PW-6,N-7);x.lineTo(PW-15,N);x.lineTo(PW-6,N+7);x.lineTo(PW-6,PH-11);for(let i=T-1;i>=0;i--)x.lineTo(6+i*st,i%2?PH-1:PH-11);x.lineTo(6,N+7);x.lineTo(15,N);x.lineTo(6,N-7);x.closePath()}
-function drawPack(c){const P=PACKS[c.r]||PACKS.common,R=TTCG.RARITY[c.r],cv=document.createElement('canvas');cv.width=PW;cv.height=PH;const x=cv.getContext('2d'),rnd=rnd0(7);
+function drawPack(c,noQ){const P=PACKS[c.r]||PACKS.common,R=TTCG.RARITY[c.r],cv=document.createElement('canvas');cv.width=PW;cv.height=PH;const x=cv.getContext('2d'),rnd=rnd0(7);
  x.save();shape(x);x.clip();
  const g=x.createLinearGradient(0,0,PW,PH);[[0,P.m],[.12,P.l],[.26,P.d],[.42,P.m],[.55,P.l],[.68,P.m],[.84,P.d],[1,P.l]].forEach(([o,col])=>g.addColorStop(o,col));x.fillStyle=g;x.fillRect(0,0,PW,PH);
  if(P.holo){x.globalCompositeOperation='overlay';x.globalAlpha=P.holo;const h=x.createLinearGradient(0,PH,PW,0);['#ff6ad5','#ffb86b','#fff36b','#6bffb8','#5fd3ff','#8b7bff','#ff6ad5','#ffb86b','#6bffb8'].forEach((col,i,a)=>h.addColorStop(i/(a.length-1),col));x.fillStyle=h;x.fillRect(0,0,PW,PH);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
@@ -1544,7 +1546,7 @@ function drawPack(c){const P=PACKS[c.r]||PACKS.common,R=TTCG.RARITY[c.r],cv=docu
  const halo=x.createRadialGradient(cx,cy,10,cx,cy,230);halo.addColorStop(0,'rgba(255,255,255,.35)');halo.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=halo;x.fillRect(0,0,PW,PH);
  x.fillStyle=ink;x.globalAlpha=.16;x.beginPath();x.arc(cx,cy,112,0,7);x.fill();x.globalAlpha=1;
  x.strokeStyle=ink;x.lineWidth=9;x.beginPath();x.arc(cx,cy,126,0,7);x.stroke();x.lineWidth=2.5;x.beginPath();x.arc(cx,cy,142,0,7);x.stroke();
- x.textAlign='center';x.textBaseline='middle';x.fillStyle=ink;x.font='900 168px '+F;x.fillText('?',cx,cy+8);
+ x.textAlign='center';x.textBaseline='middle';x.fillStyle=ink;x.font='900 168px '+F;if(!noQ)x.fillText('?',cx,cy+8);
  x.font='900 64px '+F;ls(x,'6px');x.fillText('COLLECTIBLES',cx,PH*.68);x.font='800 27px '+F;ls(x,'7px');x.globalAlpha=.8;x.fillText('SERIES 1 · 1 CARD',cx,PH*.68+58);x.globalAlpha=1;ls(x,'0px');
  x.font='800 40px '+F;x.fillText(R.sym,cx,PH*.68+122);
  const sh=x.createLinearGradient(0,0,PW,0);sh.addColorStop(0,'rgba(0,0,0,.5)');sh.addColorStop(.1,'rgba(0,0,0,.08)');sh.addColorStop(.35,'rgba(255,255,255,.12)');sh.addColorStop(.6,'rgba(0,0,0,0)');sh.addColorStop(.9,'rgba(0,0,0,.12)');sh.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=sh;x.fillRect(0,0,PW,PH);
@@ -1609,7 +1611,7 @@ function open(o,dir){
   o.rays.classList.toggle('lit',(RANK[o.c.r]||0)>=3);burst(o);try{sfx('badge')}catch(e){}
   [o.head,o.info,o.btns].forEach(el=>el.classList.add('on'));setTimeout(()=>{const b=o.btns.querySelector('button');if(b)b.focus({preventScroll:true})},900);
  },1250)}
-return function(id,opts){
+const api=function(id,opts){
  const c=ccDef(id);if(!c)return false;opts=opts||{};if(O)close();
  const R=TTCG.RARITY[c.r],b=badgeInfo(id)||{},root=document.createElement('div');root.className='pk sealed';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','New collectible');
  root.style.setProperty('--pkglow',R.glow);['pkm0','pkm1','pkm2'].forEach((k,i)=>root.style.setProperty('--'+k,R.frame[i]));
@@ -1646,7 +1648,9 @@ return function(id,opts){
  q('.pk-ok').addEventListener('click',close);
  if(opts.share){q('.pk-share').addEventListener('click',()=>{close();setTimeout(opts.share,350)})}
  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&o.state==='open')close()});
-  return true}
+  return true};
+api.packArt=c=>{const pk=drawPack(c,true),cv=document.createElement('canvas');cv.width=630;cv.height=880;const w=Math.round(880*PW/PH);cv.getContext('2d').drawImage(pk,(630-w)/2,0,w,880);return cv};
+return api
 })();
 /* ---------- celebrations ---------- */
 let celebQ=[],celebOn=false;
@@ -2292,7 +2296,7 @@ function ccEarned(uidX){const ids=new Set((state.allBadges||[]).filter(b=>b.user
 function ccDate(uidX,id){const b=(state.allBadges||[]).find(x=>x.user_id===uidX&&x.badge===id);return b&&b.created_at?new Date(b.created_at):null}
 const CCLOGO=new Image();CCLOGO.src='icon-512.png';
 const CCC={};
-function ccCanvas(id,side){const c=ccDef(id);if(!c)return null;if(side==='b'&&!(CCLOGO.complete&&CCLOGO.naturalWidth))return null;const cv=document.createElement('canvas');return side==='b'?TTCG.drawBack(cv,c,CCLOGO):TTCG.drawFront(cv,c,{shine:side!=='t'})}
+function ccCanvas(id,side){const c=ccDef(id);if(!c)return null;if(side==='p')return packReveal.packArt(c);if(side==='b'&&!(CCLOGO.complete&&CCLOGO.naturalWidth))return null;const cv=document.createElement('canvas');return side==='b'?TTCG.drawBack(cv,c,CCLOGO):TTCG.drawFront(cv,c,{shine:side!=='t'})}
 function ccURL(id,side,w){const k=id+':'+side+':'+w;if(CCC[k])return CCC[k];const cv=ccCanvas(id,side);if(!cv)return '';let out=cv;if(w&&w<cv.width){out=document.createElement('canvas');out.width=w;out.height=Math.round(w*cv.height/cv.width);const x=out.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,out.width,out.height)}try{return CCC[k]=out.toDataURL('image/png')}catch(e){return ''}}
 function ccImg(id,side,w,cls){return `<img class="ccimg${cls?' '+cls:''}" data-cc="${E(id)}" data-side="${side||'f'}" data-w="${w||300}" alt="${E((ccDef(id)||{}).name||'Collectible')}">`}
 let ccBusy=false;
@@ -2301,11 +2305,11 @@ function ccRarityLabel(id){const r=ccRar(id);return r?r.name+' '+r.sym:''}
 
 /* one collectible, big, tap to turn it over */
 function ccModal(id,uidX){const c=ccDef(id);if(!c)return;uidX=uidX||uid0();const mine=uidX===uid0(),got=ccEarned(uidX).includes(id),d=got?ccDate(uidX,id):null,R=ccRar(id);
- modal(c.name,`<div class="ccbig${got?'':' locked'}" onclick="this.classList.toggle('flip')" role="button" aria-label="Turn the card over"><div class="ccface">${ccImg(id,'f',520)}</div><div class="ccface ccback">${ccImg(id,'b',520)}</div></div><p class="meta" style="text-align:center;margin-top:8px">Tap the card to turn it over</p>
+ modal(c.name,`<div class="ccbig${got?'':' locked'}" onclick="this.classList.toggle('flip')" role="button" aria-label="Turn the card over"><div class="ccface">${ccImg(id,got?'f':'p',520)}${got?'':'<span class="cclock big" aria-hidden="true">🔒</span>'}</div><div class="ccface ccback">${ccImg(id,'b',520)}</div></div><p class="meta" style="text-align:center;margin-top:8px">Tap the card to turn it over</p>
  <div class="panel" style="margin-top:10px"><div class="row between"><b>${E(c.name)}</b><span class="ccrar r${CC_RANK[c.r]}">${E(R.name)} ${R.sym}</span></div><p style="margin:8px 0 4px">${E(c.how)}</p><p class="meta"><i>“${E(c.flav)}”</i></p><div class="row between" style="margin-top:8px"><span class="meta">No. ${c.no}/${String(TTCG.SET.length).padStart(3,'0')}</span><b class="gold">${c.xp?'+'+c.xp.toLocaleString()+' XP':''}</b></div><p class="meta" style="margin-top:6px">${got?(id==='pow'?(mine?'You’ve won Pull of the Week':'Pull of the Week winner'):'Collected'+(d?' '+d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)+' '+d.getFullYear():'')):(mine?'🔒 Not collected yet':'🔒 Not collected')}</p></div>`)}
 
 /* the XP page grid */
-function ccGrid(uidX,clickable){const have=new Set(ccEarned(uidX));return `<div class="ccgrid">${TTCG.SET.map(c=>{const h=have.has(c.id);return `<button type="button" class="cctile${h?'':' locked'}" onclick="ccModal(${arg(c.id)},${arg(uidX)})">${ccImg(c.id,'f',300)}${h?'':'<span class="cclock" aria-hidden="true">🔒</span>'}<b>${E(c.name)}</b><span class="ccrar r${CC_RANK[c.r]}">${E(TTCG.RARITY[c.r].name)}</span></button>`}).join('')}</div>`}
+function ccGrid(uidX,clickable){const have=new Set(ccEarned(uidX));return `<div class="ccgrid">${TTCG.SET.map(c=>{const h=have.has(c.id);return `<button type="button" class="cctile${h?'':' locked'}" onclick="ccModal(${arg(c.id)},${arg(uidX)})">${ccImg(c.id,h?'f':'p',300)}${h?'':'<span class="cclock" aria-hidden="true">🔒</span>'}<b>${E(c.name)}</b><span class="ccrar r${CC_RANK[c.r]}">${E(TTCG.RARITY[c.r].name)}</span></button>`}).join('')}</div>`}
 
 /* the profile cabinet */
 function ccShown(p){const earned=ccEarned(p.id),pick=(p.badge_show||[]).filter(id=>earned.includes(id)).slice(0,6);if(pick.length)return pick;return earned.slice().sort((a,b)=>CC_RANK[ccDef(b).r]-CC_RANK[ccDef(a).r]||TTCG.SET.indexOf(ccDef(a))-TTCG.SET.indexOf(ccDef(b))).slice(0,6)}
@@ -2418,7 +2422,7 @@ function cab3d(me){
 /* ---------- badge collection pop-up ---------- */
 /* season trophies are grouped: 🥇 Champion ×4, with the months listed */
 function groupBadges(list){const out=[],grp={};list.forEach(b=>{const id=typeof b==='string'?b:b.badge,i=badgeInfo(id);if(!i)return;if(i.season){let g=grp[i.season];if(!g){g=grp[i.season]={id:'season-'+i.season,group:true,rank:i.season,months:[],dates:[]};out.push(g)}g.months.push(i.month);if(b.created_at)g.dates.push(Date.parse(b.created_at))}else out.push({id,info:i,created_at:b.created_at})});out.forEach(g=>{if(g.group){const n=g.months.length;g.info={icon:['🥇','🥈','🥉'][g.rank-1],name:'Season '+SEASON_NAMES[g.rank-1].toLowerCase()+(n>1?' ×'+n:''),short:SEASON_NAMES[g.rank-1]+(n>1?' ×'+n:''),desc:(n>1?'Finished #'+g.rank+' in '+n+' seasons: ':'Finished #'+g.rank+' in ')+g.months.join(', ')};g.created_at=g.dates.length?new Date(Math.max(...g.dates)).toISOString():null}});return out}
-function ccTile(cid,uidX,locked){const c=ccDef(cid);return `<button type="button" class="cctile${locked?' locked':''}" onclick="ccModal(${arg(cid)},${arg(uidX)})">${ccImg(cid,'f',300)}${locked?'<span class="cclock" aria-hidden="true">🔒</span>':''}<b>${E(c.name)}</b><span class="ccrar r${CC_RANK[c.r]}">${E(TTCG.RARITY[c.r].name)}</span></button>`}
+function ccTile(cid,uidX,locked){const c=ccDef(cid);return `<button type="button" class="cctile${locked?' locked':''}" onclick="ccModal(${arg(cid)},${arg(uidX)})">${ccImg(cid,locked?'p':'f',300)}${locked?'<span class="cclock" aria-hidden="true">🔒</span>':''}<b>${E(c.name)}</b><span class="ccrar r${CC_RANK[c.r]}">${E(TTCG.RARITY[c.r].name)}</span></button>`}
 function badgesModal(id){const p=P[id];if(!p)return;const mine=id===uid0(),earned=ccEarned(id),locked=TTCG.SET.filter(c=>!earned.includes(c.id)),trophies=groupBadges((state.allBadges||[]).filter(b=>b.user_id===id&&String(b.badge).startsWith('season:')));
  modal((mine?'My':p.handle+'’s')+' collectibles',`<p class="meta">${earned.length}/${TTCG.SET.length} collected · tap one to see it close up</p>${earned.length?`<div class="ccgrid">${earned.map(cid=>ccTile(cid,id,false)).join('')}</div>`:'<p class="muted">No collectibles yet.</p>'}${locked.length?`<div class="section" style="margin-top:16px"><h3>Still to collect (${locked.length})</h3></div><div class="ccgrid">${locked.map(c=>ccTile(c.id,id,true)).join('')}</div>`:''}${trophies.length?`<div class="section" style="margin-top:16px"><h3>Season trophies</h3></div><div class="bdlist">${trophies.map(g=>`<div class="bdrow"><span class="bdicon">${g.info.icon}</span><div class="spacer"><b>${E(g.info.name)}</b><div class="meta">${E(g.info.desc||'')}</div></div></div>`).join('')}</div>`:''}`)}
 
