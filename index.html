@@ -282,7 +282,7 @@ div.ctheme.tt:not(.pcard){background:linear-gradient(180deg,var(--accbg),var(--a
 .svact{display:flex;gap:8px;margin-top:12px}
 .svact>button{flex:1;min-height:40px}
 .svact>.svbuy{display:flex;gap:8px;flex:1}.svact .svbuy button{flex:1 1 0;min-height:40px;white-space:nowrap;padding:0 8px}.svbuy .inbk{border-color:var(--gold);color:var(--gold)}
-.vaultpage{padding-bottom:84px}.vaultbox{max-width:510px;width:100%;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.vaultpage .bkbar{max-width:510px;margin-left:auto;margin-right:auto}
+.vaultpage{padding-bottom:84px}.vaultbox{max-width:560px;width:100%;margin:0 auto}.vaultbox .svchoices{gap:14px}.vaultbox .svchoice{border:1.5px solid var(--gold)}.vaultbox .svchoice:hover{box-shadow:0 0 0 2px rgba(215,181,116,.3)}.vaultpage .bkbar{max-width:510px;margin-left:auto;margin-right:auto}
 .bkbar{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:10px;margin-top:16px;padding:10px 12px;border:1px solid var(--gold);border-radius:16px;background:#16140fee;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .bkbar .spacer{display:flex;flex-direction:column;line-height:1.25}.bkic{font-size:22px}
 .bkrow{gap:10px;align-items:center}.bkrow .spacer{display:flex;flex-direction:column}.bkprice{white-space:nowrap;font-weight:700}
@@ -518,7 +518,7 @@ let vaultFn=null,vaultCap=null,vaultView='';
 function vModal(title,html){if(vaultCap){vaultCap.title=title;vaultCap.html=html;return}vaultCap=null;modal(title,html)}
 ['vaultOpen','vaultList','vaultMine'].forEach(n=>{const f=window[n];window[n]=function(...a){if(vaultCap)return f.apply(this,a);const v=n+JSON.stringify(a);vaultFn=()=>f.apply(this,a);if(!$('modal').hidden)closeModal();if(page!=='Vault'){page='Vault';vaultView=v;render();scrollTo(0,0);return}const same=vaultView===v;vaultView=v;render();if(!same)scrollTo(0,0)}});
 function vaultPage(){if(!vaultFn)vaultFn=()=>window.vaultOpen.call(null);vaultCap={title:'Style Vault',html:''};try{vaultFn()}catch(e){console.warn(e)}const v=vaultCap;vaultCap=null;basketTidy();
- return `<div class="vaultpage"><div class="vaultbox"><div class="row between"><h2>${E(v.title)}</h2><button class="small ghost" onclick="go('Shop')" aria-label="Close the Style Vault">✕</button></div>${v.html||'<p class="muted">The Style Vault isn’t available right now.</p>'}</div>${basketBar()}</div>`}
+ return `<div class="vaultpage"><div class="vaultbox"><div class="pagehead"><h1>${E(v.title)}</h1></div>${v.html||'<p class="muted">The Style Vault isn’t available right now.</p>'}</div>${basketBar()}</div>`}
 function basketList(){if(!Array.isArray(LOC.basket))LOC.basket=[];return LOC.basket}
 function inBasket(id){return basketList().includes(id)}
 function basketTidy(){const b=basketList(),keep=b.filter(id=>svDef(id)&&!svPT(id)&&svOnSale(id)&&!svOwns(id));if(keep.length!==b.length){LOC.basket=keep;try{save()}catch(e){}}}
