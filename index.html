@@ -522,11 +522,12 @@ html.bnd-lock .modal{z-index:95}
 .pt-mint{--pt-b:#afe100aa;--pt-t:#afe10022;--pt-bar:linear-gradient(90deg,#afe100,#ffffff 50%,#afe100);--pt-g:0 0 12px #afe10033}
 .pt-mint{background:linear-gradient(180deg,transparent 0,var(--panel) 150px),linear-gradient(100deg,#afe10014,#ffffff08),var(--panel)!important}
 .fin-mint{background:linear-gradient(115deg,rgba(175,225,0,0) 20%,rgba(200,245,60,.22) 36%,rgba(175,225,0,0) 48%,rgba(255,255,255,.14) 68%,rgba(175,225,0,0) 80%)}.fin-mint.onfx{opacity:.6}
-.bcv.v-mint{background:repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 var(--u),transparent var(--u) calc(var(--u)*4)),radial-gradient(120% 70% at 30% 15%,rgba(175,225,0,.09),transparent 60%),linear-gradient(170deg,#161816,#0b0c0b 60%,#121412)}
-.bcv.v-mint .vx i.f{left:10%;right:5%;top:4.5%;bottom:4.5%;border:calc(var(--u)*2) solid #afe100;border-radius:calc(var(--u)*8);box-shadow:0 0 calc(var(--u)*10) rgba(175,225,0,.25),inset 0 0 calc(var(--u)*10) rgba(175,225,0,.12)}
-.bcv.v-mint .vx i.d{left:13%;right:8%;top:6.7%;bottom:6.7%;border:calc(var(--u)*1.4) dashed rgba(255,255,255,.55);border-radius:calc(var(--u)*5)}
-.bcv.v-mint .vx i.l{left:20%;right:12.5%;top:44%;aspect-ratio:600/106;background:var(--mklogo) center/contain no-repeat}
-.bcv.v-mint .vx i.s{top:-10%;bottom:-10%;left:-70%;width:45%;background:linear-gradient(90deg,transparent,rgba(200,245,60,.22),transparent);transform:skewX(-14deg);animation:bcSweep 6s ease-in-out infinite}
+.bcv.v-mint{background:linear-gradient(170deg,#161816,#0b0c0b 60%,#121412)}
+.bcv.v-mint .vx i.b{left:0;right:0;bottom:0;height:46%;background:radial-gradient(100% 80% at 80% 100%,rgba(255,255,255,.3),transparent 60%),linear-gradient(165deg,#c8f53a,#afe100 50%,#8fbd00);clip-path:polygon(0 28%,100% 0,100% 100%,0 100%)}
+.bcv.v-mint .vx i.t{left:0;right:0;bottom:0;height:46%;background:repeating-linear-gradient(-30deg,rgba(0,0,0,.12) 0 calc(var(--u)*6),transparent calc(var(--u)*6) calc(var(--u)*18));clip-path:polygon(0 28%,100% 0,100% 100%,0 100%)}
+.bcv.v-mint .vx i.d{left:11%;right:6%;top:5.5%;bottom:5.5%;border:calc(var(--u)*1.6) dashed rgba(255,255,255,.5);border-radius:calc(var(--u)*6)}
+.bcv.v-mint .vx i.l{left:20%;right:12.5%;top:30%;aspect-ratio:600/106;background:var(--mklogo) center/contain no-repeat}
+.bcv.v-mint .vx i.s{top:-10%;bottom:-10%;left:-70%;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-14deg);animation:bcSweep 6s ease-in-out infinite}
 
 </style></head><body><header><div class="top"><div class="brand" onclick="go('Home')"><div class="logo-fan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="word">TRUE TCG<small>COMMUNITY HUB</small></div></div><div class="spacer"></div><button class="ghost rulesbtn" onclick="rulesModal()">Rules</button><button class="ghost alertbtn" onclick="go('Alerts')" aria-label="Notifications">♧ <span id="alertCount"></span></button><button class="small" onclick="go('Profile')" id="headerUser">Guest</button></div><div class="bottom" id="bottom"></div></header><div id="offBar" class="notice offline" role="status" hidden>You’re offline. Pages may not update until you reconnect.</div><div class="shell"><aside class="sidebar"><div id="nav"></div><div class="side-note">TRUE TCG COMMUNITY HUB<br><a href="https://truetcg.co.uk" target="_blank" rel="noopener">Continue to website ↗</a></div></aside><main id="main"></main><aside class="right" id="right"></aside></div><div class="modal" id="modal" hidden><div id="modalContent"></div></div><div class="toast" id="toast" hidden></div><script>
 /* ---------- Style Vault: themes, picture surrounds and name fonts ---------- */
@@ -2339,7 +2340,7 @@ const SV_BUNDLES={mintkeeper:{id:'bundle_mintkeeper',name:'MintKeeper Bundle',pa
 const MK_LIME='#afe100';
 CTHEMES.mint=[MK_LIME,'#141f00'];CTHEMES.minttone=[MK_LIME,'#1a1f12','linear-gradient(100deg,#afe100,#ffffff)'];
 SV_ITEMS.push(['theme_mint','theme','MintKeeper lime'],['theme_minttone','theme','MintKeeper two-tone'],['fx_mint','fx','MintKeeper cards'],['frame_mint','frame','MintKeeper ring'],['finish_mint','finish','MintKeeper metallic'],['bubble_mint','bubble','MintKeeper'],['binder_mint','binder','MintKeeper'],['bundle_mintkeeper','bundle','MintKeeper Bundle']);
-BND_COVERS.mint='v-mint';BND_VX['v-mint']='<i class="f"></i><i class="d"></i><i class="l"></i><i class="s"></i>';
+BND_COVERS.mint='v-mint';BND_VX['v-mint']='<i class="b"></i><i class="t"></i><i class="d"></i><i class="l"></i><i class="s"></i>';
 (function(){const TAU=Math.PI*2;FXT.mint={
  bg(x,W,H,r,soft){const g=x.createLinearGradient(0,H,0,0);g.addColorStop(0,soft?'#afe10018':'#afe10040');g.addColorStop(.55,'#afe10000');x.fillStyle=g;x.fillRect(0,0,W,H)},
  init(W,H,r){const L=[[.4,8,4,.4],[.75,12,6,.6],[1,16,8,.8]];const c=[];L.forEach(([sp,h,n,a],li)=>{for(let i=0;i<Math.round(n*W/400+2);i++)c.push({li,x:r()*W,y:r()*H,h:h*(.8+r()*.4),vy:(14+r()*10)*sp*1.7,vx:(r()-.5)*6,rot:(r()-.5)*.8,vr:(r()-.5)*.6,fl:.8+r()*1.6,ph:r()*TAU,a,lime:r()>.45})});return {r,c:c.sort((a,b)=>a.li-b.li)}},
