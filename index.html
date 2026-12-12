@@ -2717,7 +2717,7 @@ function boardView(id){const c=(TB.list||[]).find(x=>x.id===id);if(!c)return;con
 /* ---------- phone back button (Android back, swipe back): steps back inside the app instead of closing it ---------- */
 const NAV={stack:[],busy:false,exitAt:0};
 {const _go=go;go=function(p){const from=page;if(!NAV.busy&&p!==from&&from){if(NAV.stack[NAV.stack.length-1]===p)NAV.stack.pop();else{NAV.stack.push(from);if(NAV.stack.length>30)NAV.stack.shift()}}clearTimeout(NAV.exitT);backArm();return _go.apply(this,arguments)}}
-function backArm(){try{if(!history.state||!history.state.ttcgGuard)history.pushState({ttcgGuard:1},'',location.href)}catch(e){}}
+function backArm(){if(isIOS())return;try{if(!history.state||!history.state.ttcgGuard)history.pushState({ttcgGuard:1},'',location.href)}catch(e){}}
 function backStep(){
  const vw=[...document.querySelectorAll('.viewer')].pop();if(vw){vw.click();return true}
  if([...document.querySelectorAll('#pbox,.pk')].some(e=>getComputedStyle(e).display!=='none'&&e.getClientRects().length))return true; // prestige box / new collectible: wait for it to finish
@@ -2729,11 +2729,11 @@ function backStep(){
  while(NAV.stack.length){const p=NAV.stack.pop();if(p&&p!==page){NAV.busy=true;try{go(p)}finally{NAV.busy=false}return true}}
  if(page!=='Home'){NAV.busy=true;try{go('Home')}finally{NAV.busy=false}return true}
  return false}
-window.addEventListener('popstate',()=>{clearTimeout(NAV.exitT);let done=false;try{done=backStep()}catch(e){done=true}
+window.addEventListener('popstate',()=>{if(isIOS())return;clearTimeout(NAV.exitT);let done=false;try{done=backStep()}catch(e){done=true}
  if(done){backArm();return}
  // nothing left to go back to: the next press closes the app (Android's normal behaviour)
  toast('Press back again to close the app');NAV.exitT=setTimeout(backArm,2500)});
-try{history.replaceState({ttcgBase:1},'',location.href)}catch(e){}backArm();
+if(!isIOS()){try{history.replaceState({ttcgBase:1},'',location.href)}catch(e){}backArm()}
 /* ---------- @mentions ---------- */
 function mentionify(t){return t.replace(/(^|[^A-Za-z0-9_&])@([A-Za-z0-9_]{3,24})(?![A-Za-z0-9_])/g,(m,pre,h)=>{const p=PH[key(h)];if(!p)return m;return `${pre}<span class="mention${p.id===uid0()?' me':''}" role="button" tabindex="0" onclick="openProfile('${p.handle}')">@${p.handle}</span>`})}
 function mtext(t){return mentionify(E(t))}
