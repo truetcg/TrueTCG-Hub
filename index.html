@@ -2739,6 +2739,19 @@ window.addEventListener('popstate',()=>{if(isIOS())return;clearTimeout(NAV.exitT
  // nothing left to go back to: the next press closes the app (Android's normal behaviour)
  toast('Press back again to close the app');NAV.exitT=setTimeout(backArm,2500)});
 if(!isIOS()){try{history.replaceState({ttcgBase:1},'',location.href)}catch(e){}backArm()}
+
+/* ---------- keyboard closing on iPhone: put the page back where it belongs ---------- */
+(function(){const vv=window.visualViewport;let full=Math.max(window.innerHeight,vv?vv.height:0);
+ function kbOpen(){const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='file'&&a.type!=='checkbox'&&a.type!=='radio'&&vv&&vv.height<full-120}
+ function settle(){if(kbOpen())return;if(['Chat','Messages'].includes(page)&&document.getElementById('chatWrap'))return; // chat has its own handling
+  if(window.scrollY||document.documentElement.scrollTop){window.scrollTo(0,0);document.documentElement.scrollTop=0}
+  const b=document.body,y=b.scrollTop;b.scrollTop=y+1;b.scrollTop=y; // nudge iPhone to redraw the whole page
+ }
+ function soon(){[80,300,650].forEach(ms=>setTimeout(settle,ms))}
+ if(vv)vv.addEventListener('resize',()=>{full=Math.max(full,vv.height);if(vv.height>=full-120)soon()});
+ document.addEventListener('focusout',e=>{if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))soon()},true);
+ window.addEventListener('orientationchange',()=>{full=0;setTimeout(()=>{full=Math.max(window.innerHeight,vv?vv.height:0)},500)});
+})();
 /* ---------- @mentions ---------- */
 function mentionify(t){return t.replace(/(^|[^A-Za-z0-9_&])@([A-Za-z0-9_]{3,24})(?![A-Za-z0-9_])/g,(m,pre,h)=>{const p=PH[key(h)];if(!p)return m;return `${pre}<span class="mention${p.id===uid0()?' me':''}" role="button" tabindex="0" onclick="openProfile('${p.handle}')">@${p.handle}</span>`})}
 function mtext(t){return mentionify(E(t))}
