@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "uk.co.truetcg.hub",
+      "sha256_cert_fingerprints": [
+        "C3:E4:36:D0:D0:AE:E2:1B:E6:7A:A5:A0:C7:35:16:B4:9A:9A:E7:F5:AC:D5:42:8D:EE:94:BA:BD:99:2A:D3:5F",
+        "F0:65:A7:1F:F9:D8:E1:49:CC:A4:B0:D3:76:BA:48:6F:7A:63:93:5A:CC:38:00:65:2E:46:3E:46:EA:4C:7B:48",
+        "8A:3C:AA:CB:2B:52:99:42:19:AD:82:72:3A:FA:52:11:13:4C:18:47:59:83:C6:66:51:AF:C6:3F:72:42:EC:E3",
+        "9A:2C:F6:AD:6E:EC:BE:62:45:61:72:B5:0C:12:F7:18:2D:D7:9C:75:7B:3A:C1:A0:46:CF:3E:A7:46:9F:9F:A2"
+      ]
+    }
+  }
+]
