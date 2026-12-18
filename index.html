@@ -880,32 +880,56 @@ const FXT={
     x.globalAlpha=glow*a;const g=x.createRadialGradient(px,py,0,px,py,R*2.2);g.addColorStop(0,'rgba(230,255,140,.95)');g.addColorStop(.25,'rgba(190,255,90,.45)');g.addColorStop(1,'rgba(160,255,60,0)');x.fillStyle=g;x.fillRect(px-R*2.2,py-R*2.2,R*4.4,R*4.4);x.fillStyle='#fbffd8';x.fillRect(px-.8,py-.8,1.6,1.6)});
    x.globalCompositeOperation='source-over';x.globalAlpha=1;
    const lf=x.createLinearGradient(0,0,W*.45,0);lf.addColorStop(0,`rgba(6,14,20,${.4*a})`);lf.addColorStop(1,'rgba(6,14,20,0)');x.fillStyle=lf;x.fillRect(0,0,W*.45,H)}},
- planet:{bg(x,W,H,r,soft){const a=soft?.55:1;x.fillStyle=`rgba(4,5,14,${.94*a})`;x.fillRect(0,0,W,H);
-   const n=x.createRadialGradient(W*.62,H*.3,0,W*.62,H*.3,W*.5);n.addColorStop(0,`rgba(80,50,140,${.28*a})`);n.addColorStop(1,'rgba(80,50,140,0)');x.fillStyle=n;x.fillRect(0,0,W,H);
-   const n2=x.createRadialGradient(W*.95,H*.9,0,W*.95,H*.9,W*.4);n2.addColorStop(0,`rgba(30,90,140,${.25*a})`);n2.addColorStop(1,'rgba(30,90,140,0)');x.fillStyle=n2;x.fillRect(0,0,W,H)},
-  init(W,H,r){const R=Math.min(H*.42,W*.24),cx=W*.76,cy=H*.56,d=Math.min(2,window.devicePixelRatio||1);
-   /* a banded gas-giant texture, twice as wide so it can turn */
-   const tw=Math.ceil(R*4*d),th=Math.ceil(R*2*d),tex=document.createElement('canvas');tex.width=tw;tex.height=th;const y=tex.getContext('2d');
-   const C=['#d9a066','#c27b4a','#ecc48c','#a8643c','#f2d7a8','#b8774a','#e3b47c','#9c5a36'];let yy=0;const rr=sfxRng(77);while(yy<th){const h=th*(.03+rr()*.09);y.fillStyle=C[Math.floor(rr()*C.length)];y.fillRect(0,yy,tw,h+1);yy+=h}
-   for(let i=0;i<60;i++){y.globalAlpha=.18;y.fillStyle=rr()<.5?'#fff2d6':'#6e3a22';const ey=rr()*th,ex=rr()*tw,ew=tw*(.05+rr()*.15);y.beginPath();y.ellipse(ex,ey,ew,th*.012,0,0,TAU);y.fill();y.beginPath();y.ellipse(ex-tw,ey,ew,th*.012,0,0,TAU);y.fill()}
-   y.globalAlpha=.85;y.fillStyle='#b5482a';y.beginPath();y.ellipse(tw*.3,th*.64,R*.22*d,R*.1*d,0,0,TAU);y.fill();y.globalAlpha=1;
-   return {r,R,cx,cy,tex,stars:Array.from({length:sfxCount(W,H,900,40,90)},()=>({x:r()*W,y:r()*H,s:r()<.12?1.6:.9,ph:r()*TAU,sp:.6+r()*1.8}))}},
-  draw(x,W,H,s,t,dt,soft){const a=soft?.55:1,R=s.R,cx=s.cx,cy=s.cy,tilt=-.32;
-   s.stars.forEach(st=>{x.globalAlpha=(.35+.45*Math.sin(t*st.sp+st.ph)**2)*a;x.fillStyle='#fff';x.fillRect(st.x,st.y,st.s,st.s)});x.globalAlpha=1;
-   const ring=(back)=>{x.save();x.translate(cx,cy);x.rotate(tilt);x.scale(1,.26);x.beginPath();if(back){x.rect(-R*2.4,-R*2.4,R*4.8,R*2.4)}else{x.rect(-R*2.4,0,R*4.8,R*2.4)}x.clip();
-    [[1.35,1.55,'rgba(230,205,160,.55)'],[1.58,1.92,'rgba(210,180,140,.75)'],[1.95,2.02,'rgba(120,100,80,.25)'],[2.05,2.3,'rgba(235,215,180,.5)']].forEach(([r0,r1,c])=>{x.globalAlpha=a;x.beginPath();x.arc(0,0,R*r1,0,TAU);x.arc(0,0,R*r0,0,TAU,true);x.fillStyle=c;x.fill()});x.restore()};
-   /* moon orbit: behind the planet on the far side, in front on the near side */
-   const mo=t*.18,mx=cx+Math.cos(mo)*R*2.7,my=cy+Math.sin(mo)*R*.75-Math.cos(mo)*R*.25,front=Math.sin(mo)>0,mr=R*.16;
-   const moon=()=>{const g=x.createRadialGradient(mx-mr*.4,my-mr*.4,mr*.1,mx,my,mr);g.addColorStop(0,'#e8e6f0');g.addColorStop(1,'#5a5868');x.globalAlpha=a;x.fillStyle=g;x.beginPath();x.arc(mx,my,mr,0,TAU);x.fill()};
+ planet:{bg(x,W,H,r,soft){const a=soft?.55:1;x.fillStyle=`rgba(3,4,12,${.95*a})`;x.fillRect(0,0,W,H);
+   const n=x.createRadialGradient(W*.55,H*.25,0,W*.55,H*.25,W*.45);n.addColorStop(0,`rgba(90,55,150,${.22*a})`);n.addColorStop(1,'rgba(90,55,150,0)');x.fillStyle=n;x.fillRect(0,0,W,H);
+   const n2=x.createRadialGradient(W*.98,H*.95,0,W*.98,H*.95,W*.45);n2.addColorStop(0,`rgba(30,100,150,${.22*a})`);n2.addColorStop(1,'rgba(30,100,150,0)');x.fillStyle=n2;x.fillRect(0,0,W,H);
+   /* a faint band of distant stars */
+   for(let i=0;i<220;i++){const u=r(),px=u*W,py=H*(.15+u*.5)+(r()-.5)*H*.35;x.globalAlpha=(.08+r()*.25)*a;x.fillStyle=r()<.3?'#cfd8ff':'#fff';x.fillRect(px,py,.8,.8)}x.globalAlpha=1},
+  init(W,H,r){const R=Math.min(H*.37,W*.2),cx=W*.79,cy=H*.54,d=Math.min(2,window.devicePixelRatio||1),rr=sfxRng(77);
+   /* gas-giant bands: soft gradients with wavy edges, storms and a great red spot */
+   const tw=Math.ceil(R*2*Math.PI*d/1.6),th=Math.ceil(R*2*d),flat=document.createElement('canvas');flat.width=tw;flat.height=th;const f=flat.getContext('2d');
+   const C=['#f1dcb2','#d9a76d','#e9c592','#b77a4a','#f5e3c0','#c98f5c','#a5653d','#e2b582','#cf9a66','#f0d6a8'];
+   const bands=[];let y0=0;while(y0<th){const h=th*(.025+rr()*.07);bands.push([y0,h,C[Math.floor(rr()*C.length)]]);y0+=h}
+   const g=f.createLinearGradient(0,0,0,th);bands.forEach(([y,h,c],k)=>{g.addColorStop(Math.min(1,y/th),c);g.addColorStop(Math.min(1,(y+h*.7)/th),c)});f.fillStyle=g;f.fillRect(0,0,tw,th);
+   /* wavy turbulence: shift thin rows sideways */
+   const tmp=document.createElement('canvas');tmp.width=tw;tmp.height=th;const tg=tmp.getContext('2d');tg.drawImage(flat,0,0);f.clearRect(0,0,tw,th);
+   for(let yy=0;yy<th;yy+=2){const off=Math.sin(yy*.09)*tw*.006+Math.sin(yy*.031+1.7)*tw*.01;f.drawImage(tmp,0,yy,tw,2,off,yy,tw,2);f.drawImage(tmp,0,yy,tw,2,off-tw,yy,tw,2);f.drawImage(tmp,0,yy,tw,2,off+tw,yy,tw,2)}
+   f.globalAlpha=.16;for(let i=0;i<140;i++){const ey=rr()*th,ex=rr()*tw,ew=tw*(.02+rr()*.08),eh=th*(.004+rr()*.01);f.fillStyle=rr()<.55?'#fff4dc':'#7a4024';[0,-tw,tw].forEach(o=>{f.beginPath();f.ellipse(ex+o,ey,ew,eh,0,0,TAU);f.fill()})}
+   f.globalAlpha=1;const sx=tw*.35,sy=th*.66,sw=R*.42*d,sh=R*.17*d;const sg=f.createRadialGradient(sx,sy,0,sx,sy,sw);sg.addColorStop(0,'#c4502e');sg.addColorStop(.6,'#b5604a');sg.addColorStop(1,'rgba(200,120,90,0)');f.fillStyle=sg;f.save();f.translate(sx,sy);f.scale(1,sh/sw);f.beginPath();f.arc(0,0,sw,0,TAU);f.fill();f.restore();
+   /* bend the rows so the bands squeeze together near the poles, like a real sphere */
+   const tex=document.createElement('canvas');tex.width=tw;tex.height=th;const tx=tex.getContext('2d');
+   for(let yy=0;yy<th;yy++){const v=(yy+.5)/th*2-1,lat=Math.asin(Math.max(-1,Math.min(1,v))),src=(lat/Math.PI+.5)*th;tx.drawImage(flat,0,Math.max(0,Math.min(th-1,src)),tw,1,0,yy,tw,1)}
+   /* rings: many fine ringlets with gaps, drawn once seen from above */
+   const RO=2.08,RI=1.3,rs=Math.ceil(R*RO*2*d),ring=document.createElement('canvas');ring.width=ring.height=rs;const rg=ring.getContext('2d');rg.translate(rs/2,rs/2);
+   for(let k=0;k<140;k++){const f0=k/140,rad=R*d*(RI+(RO-RI)*f0);let al=.55+.3*Math.sin(f0*31)+.15*rr();if(f0>.56&&f0<.62)al*=.08;if(f0>.86&&f0<.88)al*=.2;const warm=f0<.56?[214,204,186]:[188,178,160];rg.strokeStyle=`rgba(${warm[0]},${warm[1]},${warm[2]},${Math.max(0,Math.min(.85,al))*(f0<.08?f0/.08:1)})`;rg.lineWidth=R*d*(RO-RI)/140*1.6;rg.beginPath();rg.arc(0,0,rad,0,TAU);rg.stroke()}
+   const rsh=document.createElement('canvas');rsh.width=rsh.height=rs;const rsg=rsh.getContext('2d');rsg.drawImage(ring,0,0);rsg.globalCompositeOperation='source-in';rsg.fillStyle='#030308';rsg.fillRect(0,0,rs,rs);
+   return {r,R,cx,cy,tex,tw,ring,rsh,RO,stars:Array.from({length:sfxCount(W,H,1100,35,80)},()=>({x:r()*W,y:r()*H,s:r()<.12?1.5:.85,ph:r()*TAU,sp:.5+r()*1.5,c:r()<.25?'#ffd9b0':r()<.4?'#cfe0ff':'#fff'}))}},
+  draw(x,W,H,s,t,dt,soft){const a=soft?.55:1,R=s.R,cx=s.cx,cy=s.cy,tilt=-.28,sq=.22,lx=-.62,ly=-.55;
+   s.stars.forEach(st=>{if(Math.hypot(st.x-cx,st.y-cy)<R*1.05)return;x.globalAlpha=(.3+.5*Math.sin(t*st.sp+st.ph)**2)*a;x.fillStyle=st.c;x.fillRect(st.x,st.y,st.s,st.s)});x.globalAlpha=1;
+   /* half of the ring, back or front; the back half is darkened where the planet's shadow falls on it */
+   const ring=(back)=>{x.save();x.translate(cx,cy);x.rotate(tilt);x.beginPath();x.rect(-R*2.3,back?-R*2.3:0,R*4.6,R*2.3);x.clip();x.scale(1,sq);x.globalAlpha=a;const S=R*s.RO;x.drawImage(s.ring,-S,-S,S*2,S*2);
+    if(back){x.globalCompositeOperation='source-atop';const sg=x.createLinearGradient(R*.2,0,R*1.6,0);sg.addColorStop(0,'rgba(0,0,0,0)');sg.addColorStop(.25,'rgba(2,3,10,.8)');sg.addColorStop(1,'rgba(2,3,10,.65)');x.fillStyle=sg;x.beginPath();x.rect(R*.1,-S,R*2.2,S);x.fill()}
+    else{x.globalCompositeOperation='source-atop';const lg=x.createLinearGradient(-S,0,S,0);lg.addColorStop(0,'rgba(255,245,225,.22)');lg.addColorStop(.55,'rgba(0,0,0,0)');lg.addColorStop(1,'rgba(0,0,10,.55)');x.fillStyle=lg;x.fillRect(-S,0,S*2,S)}x.restore()};
+   /* the moon, behind on the far side and in front on the near side */
+   const mo=t*.16,ex=Math.cos(mo)*R*2.55,ey=Math.sin(mo)*R*2.55*sq,ct=Math.cos(tilt),stt=Math.sin(tilt),mx=cx+ex*ct-ey*stt,my=cy+ex*stt+ey*ct,front=Math.sin(mo)>0,mr=R*.13;
+   const moon=()=>{x.save();x.globalAlpha=a;const g=x.createRadialGradient(mx+mr*lx*.6,my+mr*ly*.6,mr*.05,mx,my,mr*1.05);g.addColorStop(0,'#eeeaf2');g.addColorStop(.6,'#9c98a8');g.addColorStop(1,'#2c2a36');x.fillStyle=g;x.beginPath();x.arc(mx,my,mr,0,TAU);x.fill();x.fillStyle='rgba(60,56,70,.35)';[[.3,.2,.25],[-.25,-.1,.18],[.05,-.4,.12]].forEach(([u,v,k])=>{x.beginPath();x.arc(mx+u*mr,my+v*mr,k*mr,0,TAU);x.fill()});x.restore()};
    if(!front)moon();ring(true);
-   /* the planet turning: its bands slide across, shaded into a sphere */
-   x.save();x.beginPath();x.arc(cx,cy,R,0,TAU);x.clip();x.translate(cx,cy);x.rotate(tilt*.6);const tw=s.tex.width,off=((t*.02)%.5)*R*4;x.globalAlpha=a;x.drawImage(s.tex,-R-off,-R,R*4,R*2);x.drawImage(s.tex,-R-off+R*4,-R,R*4,R*2);x.restore();
-   x.save();x.beginPath();x.arc(cx,cy,R,0,TAU);x.clip();const sh=x.createRadialGradient(cx-R*.45,cy-R*.4,R*.1,cx-R*.1,cy,R*1.25);sh.addColorStop(0,'rgba(255,240,210,.25)');sh.addColorStop(.55,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,10,.85)');x.globalAlpha=a;x.fillStyle=sh;x.fillRect(cx-R,cy-R,R*2,R*2);x.restore();
-   x.globalCompositeOperation='lighter';const at=x.createRadialGradient(cx,cy,R*.92,cx,cy,R*1.12);at.addColorStop(0,'rgba(255,200,140,0)');at.addColorStop(.5,`rgba(255,190,130,${.22*a})`);at.addColorStop(1,'rgba(255,200,140,0)');x.fillStyle=at;x.fillRect(cx-R*1.2,cy-R*1.2,R*2.4,R*2.4);x.globalCompositeOperation='source-over';
+   /* the planet turns: the band texture is wrapped round a sphere in thin strips */
+   x.save();x.translate(cx,cy);x.rotate(tilt);x.beginPath();x.arc(0,0,R,0,TAU);x.clip();x.globalAlpha=a;
+   const tw=s.tw,th=s.tex.height,N=72,rot=(t*.025)%1;for(let i=0;i<N;i++){const x0=-R+2*R*i/N,x1=-R+2*R*(i+1)/N,xm=(x0+x1)/2,lon=Math.asin(Math.max(-1,Math.min(1,xm/R))),u=((lon/Math.PI+.5)*.5+rot)%1,su=u*tw,sw=Math.max(1,(Math.asin(Math.min(1,x1/R))-Math.asin(Math.max(-1,x0/R)))/Math.PI*.5*tw);
+    const dw=x1-x0+.6;if(su+sw<=tw)x.drawImage(s.tex,su,0,sw,th,x0,-R,dw,R*2);else{const p1=tw-su,f1=p1/sw;if(p1>.5)x.drawImage(s.tex,su,0,p1,th,x0,-R,dw*f1+.3,R*2);x.drawImage(s.tex,0,0,Math.max(.5,sw-p1),th,x0+dw*f1-.3,-R,dw*(1-f1)+.3,R*2)}}
+   /* shadow of the rings across the planet's face */
+   x.save();x.translate(R*.06,R*.16);x.beginPath();x.rect(-R*2.3,-R*.05,R*4.6,R*2.3);x.clip();x.scale(1,sq);x.globalAlpha=.85*a;const S0=R*s.RO;x.drawImage(s.rsh,-S0,-S0,S0*2,S0*2);x.restore();
+   x.restore();
+   /* light from the upper left: lit limb, soft terminator and a dark night side */
+   x.save();x.beginPath();x.arc(cx,cy,R,0,TAU);x.clip();x.globalAlpha=a;const sh=x.createRadialGradient(cx+R*lx*.5,cy+R*ly*.5,R*.05,cx+R*lx*.22,cy+R*ly*.22,R*1.12);sh.addColorStop(0,'rgba(255,248,230,.18)');sh.addColorStop(.32,'rgba(0,0,0,0)');sh.addColorStop(.58,'rgba(4,4,14,.55)');sh.addColorStop(.8,'rgba(3,3,10,.88)');sh.addColorStop(1,'rgba(2,2,8,.97)');x.fillStyle=sh;x.fillRect(cx-R,cy-R,R*2,R*2);
+   const limb=x.createRadialGradient(cx,cy,R*.75,cx,cy,R);limb.addColorStop(0,'rgba(0,0,0,0)');limb.addColorStop(1,'rgba(10,6,4,.45)');x.fillStyle=limb;x.fillRect(cx-R,cy-R,R*2,R*2);x.restore();
+   /* thin bright rim on the lit edge and a soft haze */
+   x.save();x.globalCompositeOperation='lighter';x.globalAlpha=.55*a;x.strokeStyle='rgba(255,225,180,.7)';x.lineWidth=1.4;x.beginPath();x.arc(cx,cy,R-.6,Math.PI*1.02,Math.PI*1.62);x.stroke();
+   const at=x.createRadialGradient(cx+R*lx*.08,cy+R*ly*.08,R*.95,cx+R*lx*.08,cy+R*ly*.08,R*1.14);at.addColorStop(0,'rgba(255,205,150,.14)');at.addColorStop(1,'rgba(255,200,140,0)');x.globalAlpha=a;x.fillStyle=at;x.fillRect(cx-R*1.2,cy-R*1.2,R*2.4,R*2.4);x.restore();
    ring(false);if(front)moon();
-   /* a slow sun glint on the planet's edge */
-   const gk=.6+.4*Math.sin(t*.5),gx=cx-R*.62,gy=cy-R*.72;x.globalCompositeOperation='lighter';x.globalAlpha=gk*.8*a;const gg=x.createRadialGradient(gx,gy,0,gx,gy,R*.5);gg.addColorStop(0,'rgba(255,245,220,.9)');gg.addColorStop(1,'rgba(255,245,220,0)');x.fillStyle=gg;x.fillRect(gx-R*.5,gy-R*.5,R,R);x.strokeStyle='rgba(255,245,225,.7)';x.lineWidth=1;x.beginPath();x.moveTo(gx-R*.55,gy);x.lineTo(gx+R*.55,gy);x.moveTo(gx,gy-R*.4);x.lineTo(gx,gy+R*.4);x.stroke();x.globalCompositeOperation='source-over';x.globalAlpha=1;
-   const lf=x.createLinearGradient(0,0,W*.45,0);lf.addColorStop(0,`rgba(4,5,14,${.35*a})`);lf.addColorStop(1,'rgba(4,5,14,0)');x.fillStyle=lf;x.fillRect(0,0,W*.45,H)}},
+   x.globalAlpha=1;
+   const lf=x.createLinearGradient(0,0,W*.45,0);lf.addColorStop(0,`rgba(3,4,12,${.35*a})`);lf.addColorStop(1,'rgba(3,4,12,0)');x.fillStyle=lf;x.fillRect(0,0,W*.45,H)}},
  code:{bg(x,W,H,r,soft){const a=soft?.55:1;x.fillStyle=`rgba(1,10,5,${.93*a})`;x.fillRect(0,0,W,H)},
   init(W,H,r){const d=Math.min(2,window.devicePixelRatio||1),G='0123456789ABCDEF$#%&*+=<>/{}[]',sh={};
    [10,13,16].forEach(fs=>{const c=document.createElement('canvas');c.width=Math.ceil(G.length*fs*d);c.height=Math.ceil(fs*1.2*d);const y=c.getContext('2d');y.scale(d,d);y.font=`700 ${fs}px ui-monospace,Menlo,Consolas,monospace`;y.textBaseline='top';y.fillStyle='#4dff8f';for(let i=0;i<G.length;i++)y.fillText(G[i],i*fs+fs*.15,fs*.1);
