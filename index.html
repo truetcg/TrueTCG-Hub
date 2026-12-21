@@ -3205,7 +3205,7 @@ function bndOpen2(tile,key){BND.cards=BND_DATA[key]||[];BND.mine=key===uid0();BN
 function bndClose(){const o=document.getElementById('bnd');if(!o||o.classList.contains('closing'))return;if(BND.anim){setTimeout(bndClose,150);return}o.classList.add('closing');o.classList.remove('open');
  const g=BND.geo,fly=o.querySelector('.bfly'),book=o.querySelector('.bbook'),cover=o.querySelector('.bcover');BND.anim++;
  // turned pages fold back, the cover swings shut
- document.querySelectorAll('#bnd .bpage').forEach(pg=>{if((pg._a||0)<-1){pg.style.display='';bndTween(pg,0,950,bndEase)}});BND.cur=0;
+ document.querySelectorAll('#bnd .bpage').forEach(pg=>{const i=+pg.dataset.p;if(i===BND.cur-1){pg.style.display='';pg.style.zIndex=600;bndTween(pg,0,950,bndEase)}else if(i!==BND.cur)pg.style.display='none'});BND.cur=0;
  book.style.transition='transform .95s cubic-bezier(.55,.05,.25,1)';book.style.transform=`translateX(${g.closedX}px)`;
  bndTween(cover,0,950,bndEase,a=>{cover.style.zIndex=a<-90?1:700});
  setTimeout(()=>{const t=BND.tile.getBoundingClientRect(),s=t.width/(g.bw+9),cl=g.spine+g.closedX;fly.style.transition='transform .6s cubic-bezier(.5,0,.75,0)';fly.style.transform=`translate(${t.left-s*cl}px,${t.top-s*(g.top-7)}px) scale(${s})`;o.classList.remove('show')},1000);
