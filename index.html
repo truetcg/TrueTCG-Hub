@@ -2537,7 +2537,7 @@ const GUIDE=[
  ['Weekly challenges',['Seven challenges run every week on the XP page, starting fresh each Monday: add a card to your binder, get 20 likes or reactions, reply to 10 posts, write a Community post on 5 different days, check in on 4 different days, send 50 chat messages, and vote in Pull of the Week. Finish all seven in the week for **+400 XP** and the **Challenge Champion** collectible, added automatically when the last one is done.','There’s no XP for single challenges, so it’s all or nothing.','Each day only counts so much, so the week can’t be finished in one go: **1 Community post**, **5 replies**, **10 chat messages** and **10 likes or reactions** received count each day.']],
  ['Monthly challenge',['Each month has four parts: invite 2 friends who reach **Lv 2**, give 50 likes or reactions to other members, reply to 30 posts, and check in on 20 different days. Finish all four in the month for **+1,000 XP**, added automatically.','Friends count when they join with your invite link, or add your username when they sign up, and reach Lv 2 in the same month.','Do it for the first time to earn the **Community Builder** collectible (+150 XP). The 1,000 XP comes again every month you complete it, but it doesn’t count towards the monthly leaderboard.']],
  ['Perks every 5 levels',['**Lv 2:** photos, links, profile picture and giveaway entry.','**Lv 5:** name colour and a gold profile frame.','**Lv 10:** #vault access and early drop info.','**Lv 15:** Spotlight, extra chat reactions and an avatar sticker.','**Lv 20:** first dibs on limited drops, a shimmering level tag and an animated sticker.','**Lv 25:** a permanent spot in the Hall of Fame and a custom title.','Turn perks on, or pick your colour and sticker, on the XP page.']],
- ['Collectibles',['Collectibles are cards you earn by taking part. There are 49 in Series 1, from **Common** to **Mega Ultra Rare**, and the rarer they are, the shinier they look.','Rarities, from most common: Common ●, Common Holo, Uncommon ◆, Rare ★, Holo Rare, Ultra Rare ★★, Secret Rare ★★★ and Mega Ultra Rare ✦.','Tap any collectible to see it close up, and tap it again to turn it over. Many come with bonus XP.','Collect every one (apart from Early Member, Founding Member and the Easter Egg) to earn **Completionist**, the biggest of all: **+1,000 XP**. Pull of the Week counts if you’ve ever won it.','**Early Member** is only given to members who join by 31 December 2026.','There’s also a secret **Easter Egg** collectible worth **+750 XP**. How to get it is a mystery… 🤫']],
+ ['Collectibles',['Collectibles are cards you earn by taking part. There are 74 in Series 1, from **Common** to **Mega Ultra Rare**, and the rarer they are, the shinier they look.','Rarities, from most common: Common ●, Common Holo, Uncommon ◆, Rare ★, Holo Rare, Ultra Rare ★★, Secret Rare ★★★ and Mega Ultra Rare ✦.','Tap any collectible to see it close up, and tap it again to turn it over. Many come with bonus XP.','Collect the base set, No. 001 to No. 013, to earn **Completionist**, the biggest of all: **+1,000 XP**. Winning Pull of the Week (No. 011) once counts.','Some collectibles simply take time: being a member for 1, 3, 6 and 9 months, checking in on 25, 50, 100 and 200 days, chatting and posting on lots of different days, and finishing the weekly challenge again and again. Missing a day never resets them.','**Early Member** is only given to members who join by 31 December 2026.','There’s also a secret **Easter Egg** collectible worth **+750 XP**. How to get it is a mystery… 🤫']],
  ['Leaderboards and Hall of Fame',['The XP page has a leaderboard for **this month** and for **all time**. Your Profile page shows where you are in this month’s season, with a **Full leaderboard** button.','The **Hall of Fame** lists every member who has reached Lv 25, highest prestige first. Past season champions are shown too.','Banned members don’t appear on the leaderboards, in the Hall of Fame or in Find members.']],
  ['Monthly season',['Every month has its own leaderboard, based on XP earned that month.','The **top 3** win a trophy and XP: **400, 250 and 150**, added automatically when the month ends. Trophies build up on your profile, like “🥇 Champion ×4”.','Prize XP never counts towards the next month, so everyone starts fresh.']],
  ['Prestige',['At **Lv 25** you can choose to **Prestige**: go back to Lv 1 with a new tally mark next to your level, and keep every perk and collectible.','Each prestige tier has its own emblem and colour, and your public profile takes on your tier’s colour. You’ll only see your next tier once you reach it.','You can stay at Lv 25 as long as you like. Prestiging can’t be undone, and it never affects the monthly leaderboard.','Keep climbing: some rewards stay hidden until you reach them.']]
@@ -2838,7 +2838,7 @@ async function loadAll(){
  xpl.forEach(x=>{const d=new Date(x.created_at);if(dateKey(d)===td)counts[x.action]=(counts[x.action]||0)+1;if(d.getFullYear()+'-'+(d.getMonth()+1)===mk)monthXp+=x.amount});
  let streak=0,last='';if(checks.length){const days=checks.map(c=>c.day);last=new Date(days[0]+'T12:00:00').toDateString();let d=new Date(days[0]+'T12:00:00');for(const k of days){const cur=new Date(k+'T12:00:00');if(cur.toDateString()!==d.toDateString())break;streak++;d=new Date(d.getTime()-864e5)}}
  if(counts.daily_all&&LOC.dailySeen!==td){const first=LOC.dailySeen==null;LOC.dailySeen=td;save();if(!first)celebrate({t:'daily'})}else if(LOC.dailySeen==null){LOC.dailySeen='';save()}
- state.xp={log:xpl.filter(x=>num(x.amount)!==0).slice(0,30).map(x=>({label:x.action.startsWith('badge:')?'Collectible: '+((BADGES.find(b=>'badge:'+b.id===x.action)||{}).name||x.action.slice(6)):(XP_LABEL[x.action]||x.action),amt:x.amount,ts:Date.parse(x.created_at)})),daily:{date:today(),counts},streak:{last,count:streak},month:{key:mk,xp:monthXp},quiz:state.completed.includes('quiz'),lastLvl:levelOf(me.xp).lvl};
+ state.xp={log:xpl.filter(x=>num(x.amount)!==0).slice(0,30).map(x=>({label:/^(badge|catchup):/.test(x.action)?'Collectible: '+(((typeof ccDef==='function'&&ccDef(x.action.split(':')[1]))||BADGES.find(b=>b.id===x.action.split(':')[1])||{}).name||x.action.split(':')[1]):(XP_LABEL[x.action]||x.action),amt:x.amount,ts:Date.parse(x.created_at)})),daily:{date:today(),counts},streak:{last,count:streak},month:{key:mk,xp:monthXp},quiz:state.completed.includes('quiz'),lastLvl:levelOf(me.xp).lvl};
  state.notif=prefs[0]?{types:{announcements:true,drops:true,replies:true,community:true,threads:true,xpevent:true,progress:true,chat:false,...prefs[0].types},channels:prefs[0].channels||{}}:state.notif;
  state.mod.members={};statuses.forEach(s=>{state.mod.members[key(H0(s.user_id))]={warns:[],mutedUntil:s.muted_until?Date.parse(s.muted_until):0,kickedUntil:s.kicked_until?Date.parse(s.kicked_until):0,banned:!!s.banned}});
  warns.forEach(w=>{const k=key(H0(w.user_id));(state.mod.members[k]||(state.mod.members[k]={warns:[],mutedUntil:0,kickedUntil:0,banned:false})).warns.push({reason:w.reason,by:w.by_user?(P[w.by_user]?.role==='owner'?'True TCG':H0(w.by_user)):'Staff',ts:Date.parse(w.created_at)})});
@@ -4104,7 +4104,58 @@ const SET = [
   { id: 'wordmouth', name: 'Word of Mouth',       r: 'holo',       xp: 300,  icon: 'plane',   pal: ['#0f1a24', '#2f6a8a', '#bfe8ff'], pat: 'dots',
     how: 'Get 15 of your shares opened.', flav: 'Good pulls travel fast.' },
   { id: 'viral',     name: 'Gone Viral',          r: 'mur',        xp: 1000, icon: 'burst',   pal: ['#140c22', '#6a2fb0', '#ffd0f8'], pat: 'cosmos',
-    how: 'Get 50 of your shares opened.', flav: 'Half the hobby has seen your pull.' }
+    how: 'Get 50 of your shares opened.', flav: 'Half the hobby has seen your pull.' },
+  // 051–075: easy to earn, but they take time (update 127)
+  { id: 'regular', name: 'Regular', r: 'uncommon', xp: 30, icon: 'calendar', n: '1 MO', pal: ['#0d1f2e', '#2a6a8a', '#a8e4ff'], pat: 'dots',
+    how: 'Be a member for 1 month.', flav: 'One month in, and right at home.' },
+  { id: 'clockin', name: 'Clocking In', r: 'common', xp: 15, icon: 'sunrise', n: '25', pal: ['#1e1408', '#8a5a1a', '#ffe0a0'], pat: 'rays',
+    how: 'Check in on 25 days (no streak needed).', flav: 'Turning up is half the hobby.' },
+  { id: 'fortnight', name: 'Fortnight Flame', r: 'uncommon', xp: 40, icon: 'flame', n: '14', pal: ['#2e0a06', '#b8341a', '#ffc08a'], pat: 'rays',
+    how: 'Check in 14 days in a row.', flav: 'Two weeks and still burning.' },
+  { id: 'chatterbox', name: 'Chatterbox', r: 'uncommon', xp: 40, icon: 'bubbles', n: '30', pal: ['#08201c', '#1f7a6a', '#a8fff0'], pat: 'dots',
+    how: 'Chat on 30 different days.', flav: 'Always got something to say.' },
+  { id: 'champ5', name: 'Five-Time Champ', r: 'rare', xp: 75, icon: 'trophy', n: '×5', pal: ['#1a1404', '#8a6a14', '#ffe7a0'], pat: 'hex',
+    how: 'Finish every weekly challenge 5 times.', flav: 'Five weeks, nothing left undone.' },
+  { id: 'helping', name: 'Helping Hand', r: 'uncommon', xp: 50, icon: 'pillar', n: '100', pal: ['#141a2e', '#3a4f9a', '#c0d0ff'], pat: 'grid',
+    how: 'Reply to 100 posts.', flav: 'Always there with an answer.' },
+  { id: 'story', name: 'Storyteller', r: 'uncommon', xp: 50, icon: 'quill', pal: ['#1e0e1e', '#7a2f7a', '#ffc0f0'], pat: 'glitter',
+    how: 'Post in Community on 25 different days.', flav: 'Every pull has a story.' },
+  { id: 'habit', name: 'Habit', r: 'uncommon', xp: 50, icon: 'sunrise', n: '50', pal: ['#0a1a10', '#2f7a3a', '#c0ffb0'], pat: 'rays',
+    how: 'Check in on 50 days.', flav: 'It’s part of the routine now.' },
+  { id: 'fanfav', name: 'Fan Favourite', r: 'rare', xp: 75, icon: 'bigheart', n: '100', pal: ['#2a0612', '#b0224a', '#ffc0d0'], pat: 'glitter',
+    how: 'Get 100 likes or reactions from other members.', flav: 'The community loves what you share.' },
+  { id: 'veteran', name: 'Veteran', r: 'rare', xp: 75, icon: 'shield', pal: ['#10141c', '#4a5a7a', '#d8e4ff'], pat: 'hex',
+    how: 'Be a member for 3 months.', flav: 'Three months of the hobby, together.' },
+  { id: 'generous', name: 'Generous', r: 'rare', xp: 75, icon: 'hearts', n: '250', pal: ['#2a0a1a', '#9a2a6a', '#ffc8ec'], pat: 'dots',
+    how: 'Give 250 likes or reactions to other members.', flav: 'Spreading the love, one tap at a time.' },
+  { id: 'monthly3', name: 'Monthly Regular', r: 'rare', xp: 75, icon: 'rosette', pal: ['#1a0a2a', '#5a2a9a', '#e0c8ff'], pat: 'stars',
+    how: 'Finish the monthly challenge 3 times.', flav: 'Month after month, every box ticked.' },
+  { id: 'lv15', name: 'Rising Star', r: 'rare', xp: 75, icon: 'level', n: '15', pal: ['#0a1430', '#2a4aa8', '#b8d0ff'], pat: 'stars',
+    how: 'Reach Lv 15.', flav: 'Climbing fast.' },
+  { id: 'champ10', name: 'Ten-Time Champ', r: 'holo', xp: 150, icon: 'trophy', n: '×10', pal: ['#1e1404', '#a87a14', '#fff0b0'], pat: 'cosmos',
+    how: 'Finish every weekly challenge 10 times.', flav: 'Ten weeks of perfection.' },
+  { id: 'centurion', name: 'Centurion', r: 'holo', xp: 150, icon: 'sunrise', n: '100', pal: ['#200c04', '#a84a1a', '#ffd8a8'], pat: 'cosmos',
+    how: 'Check in on 100 days.', flav: 'A hundred days of showing up.' },
+  { id: 'judge20', name: 'Seasoned Judge', r: 'holo', xp: 150, icon: 'gavel', pal: ['#1a1008', '#7a4a1a', '#ffdcb0'], pat: 'hex',
+    how: 'Vote in Pull of the Week in 20 different weeks.', flav: 'You’ve seen a lot of great pulls.' },
+  { id: 'novelist', name: 'Novelist', r: 'holo', xp: 150, icon: 'quill', pal: ['#0c0a24', '#3a2f9a', '#d0c8ff'], pat: 'cosmos',
+    how: 'Post in Community on 75 different days.', flav: 'Chapter after chapter.' },
+  { id: 'halfyear', name: 'Half-Year Hero', r: 'holo', xp: 150, icon: 'laurel', n: '6 MO', pal: ['#0a1c14', '#1f7a52', '#b8ffd8'], pat: 'stars',
+    how: 'Be a member for 6 months.', flav: 'Half a year in, and going strong.' },
+  { id: 'lv20', name: 'Elite', r: 'ultra', xp: 300, icon: 'level', n: '20', pal: ['#14082a', '#5a2aa8', '#e0c8ff'], pat: 'cosmos',
+    how: 'Reach Lv 20.', flav: 'Among the very best.' },
+  { id: 'chat100', name: 'Chat Legend', r: 'ultra', xp: 300, icon: 'bubbles', n: '100', pal: ['#061a20', '#1f6a8a', '#b0f0ff'], pat: 'glitter',
+    how: 'Chat on 100 different days.', flav: 'The chat wouldn’t be the same without you.' },
+  { id: 'helping500', name: 'Pillar of the Hub', r: 'ultra', xp: 300, icon: 'pillar', n: '500', pal: ['#0e1222', '#3a4a9a', '#d8e0ff'], pat: 'cosmos',
+    how: 'Reply to 500 posts.', flav: 'Holding the conversation up.' },
+  { id: 'champ20', name: 'Twenty-Time Champ', r: 'ultra', xp: 300, icon: 'trophy', n: '×20', pal: ['#1a1004', '#b8861a', '#fff4c0'], pat: 'glitter',
+    how: 'Finish every weekly challenge 20 times.', flav: 'Twenty weeks. Unstoppable form.' },
+  { id: 'ninemonths', name: 'Nine Months In', r: 'ultra', xp: 300, icon: 'gem', pal: ['#1a0618', '#8a1a6a', '#ffd0f4'], pat: 'cosmos',
+    how: 'Be a member for 9 months.', flav: 'Nearly a year of the hobby.' },
+  { id: 'ironhabit', name: 'Iron Habit', r: 'ultra', xp: 300, icon: 'sunrise', n: '200', pal: ['#141414', '#6a6a7a', '#f0f0ff'], pat: 'glitter',
+    how: 'Check in on 200 days.', flav: 'Rain or shine, you’re here.' },
+  { id: 'crowdfav', name: 'Crowd Favourite', r: 'ultra', xp: 300, icon: 'bigheart', n: '500', pal: ['#2a0410', '#c0123a', '#ffc8d4'], pat: 'cosmos',
+    how: 'Get 500 likes or reactions from other members.', flav: 'The whole hub’s a fan.' }
 
 ];
 SET.forEach((c, i) => { c.no = String(i + 1).padStart(3, '0'); });
@@ -4359,7 +4410,7 @@ function emblem(x, c, cx, cy, R) {
       x.beginPath(); x.moveTo(cx - 100, cy - 120); x.lineTo(cx + 100, cy - 120); x.quadraticCurveTo(cx + 100, cy + 20, cx, cy + 40); x.quadraticCurveTo(cx - 100, cy + 20, cx - 100, cy - 120); x.fill();
       x.lineWidth = 18; x.beginPath(); x.arc(cx - 100, cy - 70, 40, Math.PI * .5, Math.PI * 1.5); x.stroke(); x.beginPath(); x.arc(cx + 100, cy - 70, 40, -Math.PI * .5, Math.PI * .5); x.stroke();
       x.fillRect(cx - 18, cy + 35, 36, 50); x.beginPath(); rr(x, cx - 75, cy + 80, 150, 36, 8); x.fill(); x.beginPath(); rr(x, cx - 95, cy + 110, 190, 28, 8); x.fill();
-      x.shadowColor = 'transparent'; numText(x, '7/7', cx, cy - 55, 58, c.pal[0]);
+      x.shadowColor = 'transparent'; numText(x, c.n || '7/7', cx, cy - 55, 58, c.pal[0]);
       break; }
     case 'crown': case 'crowngems': {
       if (c.icon === 'crown') { x.save(); x.translate(cx, cy + 60); x.rotate(-.06); x.fillStyle = '#ffffff'; x.beginPath(); rr(x, -110, -95, 220, 200, 16); x.fill(); x.fillStyle = c.pal[1]; x.beginPath(); rr(x, -96, -81, 192, 172, 10); x.fill(); x.fillStyle = '#ffd76a'; x.font = '900 40px Inter, Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = 'transparent'; x.fillText('#1 PULL', 0, 30); x.restore(); x.fillStyle = M; }
@@ -4410,7 +4461,7 @@ function emblem(x, c, cx, cy, R) {
       x.shadowBlur = 0; x.strokeStyle = '#ffe6a0'; x.lineWidth = 10; for (let k = 0; k < 9; k++) { const an = Math.PI + k * Math.PI / 8; x.beginPath(); x.moveTo(cx + Math.cos(an) * 150, cy + 40 + Math.sin(an) * 150); x.lineTo(cx + Math.cos(an) * 190, cy + 40 + Math.sin(an) * 190); x.stroke(); } x.restore();
       x.fillStyle = M; x.beginPath(); rr(x, cx - 200, cy + 40, 400, 16, 8); x.fill(); x.globalAlpha = .6; x.beginPath(); rr(x, cx - 140, cy + 70, 280, 12, 6); x.fill(); x.globalAlpha = .35; x.beginPath(); rr(x, cx - 80, cy + 96, 160, 10, 5); x.fill(); x.globalAlpha = 1;
       x.shadowColor = 'transparent'; x.fillStyle = c.pal[0]; [[-70, -70, 1], [40, -110, .8]].forEach(([dx, dy, s]) => { x.lineWidth = 7 * s; x.strokeStyle = c.pal[0]; x.beginPath(); x.moveTo(cx + dx - 30 * s, cy + dy); x.quadraticCurveTo(cx + dx - 14 * s, cy + dy - 16 * s, cx + dx, cy + dy); x.quadraticCurveTo(cx + dx + 14 * s, cy + dy - 16 * s, cx + dx + 30 * s, cy + dy); x.stroke(); });
-      numText(x, '7AM', cx, cy + 145, 44, '#fff3d0');
+      numText(x, c.n || '7AM', cx, cy + 145, 44, '#fff3d0');
       break; }
     case 'gift': {
       x.fillStyle = '#c4142e'; x.beginPath(); rr(x, cx - 120, cy - 30, 240, 170, 14); x.fill(); x.beginPath(); rr(x, cx - 140, cy - 80, 280, 60, 12); x.fill();
@@ -4423,7 +4474,7 @@ function emblem(x, c, cx, cy, R) {
     case 'hearts': {
       const heart = (hx, hy, s, fill) => { x.fillStyle = fill; x.beginPath(); x.moveTo(hx, hy + 40 * s); x.bezierCurveTo(hx - 90 * s, hy - 20 * s, hx - 50 * s, hy - 90 * s, hx, hy - 50 * s); x.bezierCurveTo(hx + 50 * s, hy - 90 * s, hx + 90 * s, hy - 20 * s, hx, hy + 40 * s); x.fill(); };
       heart(cx - 95, cy - 70, .8, '#ffe0ee'); heart(cx + 105, cy - 40, .7, '#ffffff'); heart(cx, cy + 40, 1.6, M);
-      x.shadowColor = 'transparent'; numText(x, '25', cx, cy + 20, 76, c.pal[0]);
+      x.shadowColor = 'transparent'; numText(x, c.n || '25', cx, cy + 20, 76, c.pal[0]);
       x.strokeStyle = L; x.lineWidth = 6; [[-150, 60], [150, 70], [-40, -140], [70, -130]].forEach(([dx, dy]) => { x.beginPath(); x.moveTo(cx + dx - 10, cy + dy); x.lineTo(cx + dx + 10, cy + dy); x.moveTo(cx + dx, cy + dy - 10); x.lineTo(cx + dx, cy + dy + 10); x.stroke(); });
       break; }
     case 'door': {
@@ -4482,7 +4533,7 @@ function emblem(x, c, cx, cy, R) {
       x.lineWidth = 10; x.beginPath(); x.arc(cx, cy, 150, Math.PI * .62, Math.PI * 1.38); x.stroke(); x.beginPath(); x.arc(cx, cy, 150, -Math.PI * .38, Math.PI * .38); x.stroke();
       for (const d of [-1, 1]) for (let k = 0; k < 7; k++) { const an = (d < 0 ? Math.PI : 0) + d * (-.95 + k * .27) * -1, lx = cx + Math.cos(an) * 150, ly = cy + Math.sin(an) * 150; x.save(); x.translate(lx, ly); x.rotate(an + (d < 0 ? -.9 : .9) + Math.PI / 2); x.beginPath(); x.ellipse(0, 0, 14, 34, 0, 0, 7); x.fill(); x.restore(); }
       x.beginPath(); x.arc(cx, cy, 90, 0, 7); x.fill(); x.shadowColor = 'transparent'; x.fillStyle = c.pal[0]; x.beginPath(); x.arc(cx, cy, 74, 0, 7); x.fill();
-      numText(x, '1st', cx, cy + 4, 70, L); x.fillStyle = '#c4142e'; x.beginPath(); x.moveTo(cx - 40, cy + 80); x.lineTo(cx - 60, cy + 175); x.lineTo(cx - 30, cy + 160); x.lineTo(cx - 10, cy + 185); x.lineTo(cx, cy + 90); x.fill(); x.beginPath(); x.moveTo(cx + 40, cy + 80); x.lineTo(cx + 60, cy + 175); x.lineTo(cx + 30, cy + 160); x.lineTo(cx + 10, cy + 185); x.lineTo(cx, cy + 90); x.fill();
+      numText(x, c.n || '1st', cx, cy + 4, 70, L); x.fillStyle = '#c4142e'; x.beginPath(); x.moveTo(cx - 40, cy + 80); x.lineTo(cx - 60, cy + 175); x.lineTo(cx - 30, cy + 160); x.lineTo(cx - 10, cy + 185); x.lineTo(cx, cy + 90); x.fill(); x.beginPath(); x.moveTo(cx + 40, cy + 80); x.lineTo(cx + 60, cy + 175); x.lineTo(cx + 30, cy + 160); x.lineTo(cx + 10, cy + 185); x.lineTo(cx, cy + 90); x.fill();
       break; }
     case 'shield': {
       const bz = x.createLinearGradient(cx - 140, cy - 160, cx + 140, cy + 160); bz.addColorStop(0, '#ffe0c0'); bz.addColorStop(.4, '#c4783a'); bz.addColorStop(.7, '#ffd0a0'); bz.addColorStop(1, '#6a3410'); x.fillStyle = bz;
@@ -4496,7 +4547,7 @@ function emblem(x, c, cx, cy, R) {
       x.shadowColor = 'transparent'; x.fillStyle = '#c4142e'; x.beginPath(); rr(x, cx - 150, cy - 140, 300, 60, 22); x.fill(); x.fillRect(cx - 150, cy - 100, 300, 20);
       x.fillStyle = M; [-90, 90].forEach(d => { x.beginPath(); rr(x, cx + d - 10, cy - 165, 20, 50, 10); x.fill(); });
       for (let r = 0; r < 5; r++) for (let k = 0; k < 7; k++) { const px = cx - 126 + k * 42, py = cy - 60 + r * 40; x.fillStyle = c.pal[0] + 'dd'; x.beginPath(); rr(x, px, py, 36, 34, 6); x.fill(); if (r * 7 + k < 31) { x.strokeStyle = ['#7af0ff', '#ff9cf0', '#fff36b', '#7affb0'][(r + k) % 4]; x.lineWidth = 5; x.beginPath(); x.moveTo(px + 8, py + 18); x.lineTo(px + 15, py + 26); x.lineTo(px + 28, py + 8); x.stroke(); } }
-      numText(x, '31/31', cx, cy - 108, 36, '#ffffff');
+      numText(x, c.n || '31/31', cx, cy - 108, 36, '#ffffff');
       break; }
     case 'trend': {
       x.lineWidth = 26; x.strokeStyle = M; x.beginPath(); x.moveTo(cx - 160, cy + 120); x.lineTo(cx - 60, cy + 20); x.lineTo(cx, cy + 70); x.lineTo(cx + 120, cy - 70); x.stroke();
