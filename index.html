@@ -3744,9 +3744,9 @@ const priceN=p=>parseFloat(String(p||'').replace(/[^0-9.]/g,''))||0;
 function bagCount(){return BAG.reduce((a,x)=>a+(x.q||1),0)}
 function bagTotal(){return BAG.reduce((a,x)=>a+priceN(x.p)*(x.q||1),0)}
 function bagHasListing(id){return BAG.some(x=>x.l===id)}
-/* the very first add on this phone: a glitter trail flies from the button to the basket, so people know where it is */
+/* the first item into an empty basket: a glitter trail flies from the button to the basket, so people know where it is */
 let BAG_FX_SLOW=1;
-function bagFly(el){const t=$('bagHdr');if(!t)return;let done=false;try{done=localStorage.getItem('ttcg_bag_fx')==='1';localStorage.setItem('ttcg_bag_fx','1')}catch(e){}
+function bagFly(el,first){const t=$('bagHdr');if(!t)return;const done=!first;
  const bump=()=>{t.classList.remove('bump');void t.offsetWidth;t.classList.add('bump');setTimeout(()=>t.classList.remove('bump'),800)};
  if(done||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return bump();
  const a=el&&el.getBoundingClientRect?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight*.6,width:0,height:0},b=t.getBoundingClientRect();
@@ -3757,7 +3757,7 @@ function bagFly(el){const t=$('bagHdr');if(!t)return;let done=false;try{done=loc
   H.style.transform=`translate(${x-9.5}px,${y-9.5}px) scale(${1.15-e*.45})`;
   if(now-last>18*BAG_FX_SLOW){last=now;for(let n=0;n<2;n++){const sp=document.createElement('b');sp.className='flys'+(Math.random()<.45?' t':'');sp.textContent=Math.random()<.5?'✦':'✧';sp.style.left=(x+(Math.random()-.5)*14)+'px';sp.style.top=(y+(Math.random()-.5)*14)+'px';sp.style.setProperty('--dx',((Math.random()-.5)*34)+'px');sp.style.setProperty('--dy',(8+Math.random()*26)+'px');sp.style.setProperty('--s',(.6+Math.random()*.8).toFixed(2));sp.style.animationDuration=(750*BAG_FX_SLOW)+'ms';L.appendChild(sp);setTimeout(()=>sp.remove(),810*BAG_FX_SLOW)}}
   if(k<1)requestAnimationFrame(f);else{H.remove();bump();for(let n=0;n<10;n++){const sp=document.createElement('b');sp.className='flys burst'+(n%2?' t':'');sp.textContent='✦';sp.style.left=x1+'px';sp.style.top=y1+'px';const ang=n/10*Math.PI*2;sp.style.setProperty('--dx',(Math.cos(ang)*40)+'px');sp.style.setProperty('--dy',(Math.sin(ang)*40)+'px');sp.style.setProperty('--s','1');sp.style.animationDuration=(650*BAG_FX_SLOW)+'ms';L.appendChild(sp)}setTimeout(()=>L.remove(),1000*BAG_FX_SLOW)}})(t0)}
-function bagAdd(item,el){const ex=BAG.find(x=>x.v===item.v);if(ex){if(item.l)return;ex.q=Math.min(item.max||10,(ex.q||1)+(item.q||1))}else{if(BAG.length>=60)return toast('Your basket is full');BAG.push(item)}bagSave();bagBar();bagFly(el);toast('Added to basket')}
+function bagAdd(item,el){const first=!BAG.length,ex=BAG.find(x=>x.v===item.v);if(ex){if(item.l)return;ex.q=Math.min(item.max||10,(ex.q||1)+(item.q||1))}else{if(BAG.length>=60)return toast('Your basket is full');BAG.push(item)}bagSave();bagBar();bagFly(el,first);toast('Added to basket')}
 function bagRemove(v){BAG=BAG.filter(x=>x.v!==v);bagSave();bagBar();const g=$('tbGrid');if(g)g.innerHTML=boardGrid()}
 function shopVariant(id){const n=String(id||'').split('/').pop();return /^[0-9]+$/.test(n)?n:''}
 function shopCall(body){return sb('/functions/v1/shop',{method:'POST',body})}
@@ -3779,7 +3779,7 @@ function productDraw(){const p=PCACHE[PSEL.id];if(!p)return;const ok=p.variants.
  <div class="bagbtns" style="margin-top:14px">${v&&v.ok?`<button class="bagadd" onclick="productAdd(this)">${BAG_ICO} Add to basket</button>`:'<span class="tbsold">Sold out</span>'}<a class="ghost link" href="${E(p.url)}" target="_blank" rel="noopener">Website ↗</a></div></div>`)}
 function productAdd(el){const p=PCACHE[PSEL.id],v=p&&p.variants.find(x=>x.id===PSEL.v);if(!v||!v.ok)return;const vid=shopVariant(v.id);if(!vid)return;bagAdd({v:vid,n:p.title+(p.variants.length>1?' · '+v.title:''),p:v.price,i:(v.img||p.img||''),q:PSEL.q,pid:p.id},el);closeModal()}
 /* ---- singles and slabs on the For sale board ---- */
-function bagToggle(id,el){const c=(TB.list||[]).find(x=>x.id===id);if(!c)return;if(bagHasListing(id)){BAG=BAG.filter(x=>x.l!==id);bagSave();bagBar()}else if(c.variant){bagAdd({v:String(c.variant),n:c.name,p:c.price||'',i:c.image_url||'',q:1,max:1,l:id},el)}const g=$('tbGrid');if(g)g.innerHTML=boardGrid();const b=document.querySelector('.tbview[data-id="'+id+'"] .bagbtns');if(b)b.outerHTML=bagBtns(c)}
+function bagToggle(id,el){const c=(TB.list||[]).find(x=>x.id===id);if(!c)return;if(bagHasListing(id)){BAG=BAG.filter(x=>x.l!==id);bagSave();bagBar()}else if(c.variant){bagAdd({v:String(c.variant),n:c.name,p:c.price||'',i:c.image_url||'',q:1,max:1,l:id},el);closeModal()}const g=$('tbGrid');if(g)g.innerHTML=boardGrid();const b=document.querySelector('.tbview[data-id="'+id+'"] .bagbtns');if(b)b.outerHTML=bagBtns(c)}
 function bagBtns(c){const inB=bagHasListing(c.id);return `<div class="bagbtns">${c.variant?`<button class="bagadd${inB?' in':''}" onclick="bagToggle(${arg(c.id)},this)">${inB?'✓ In basket · Remove':BAG_ICO+' Add to basket'}</button>`:''}<a class="ghost link tbbuy" href="${E(c.sale_link)}" target="_blank" rel="noopener nofollow">Buy now ↗</a></div>`}
 /* ---- the basket bar and "Ready to pay?" ---- */
 const BAG_PAGES=['Shop','Store','Board','Supporter'];
